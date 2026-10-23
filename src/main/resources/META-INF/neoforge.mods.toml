@@ -21,11 +21,11 @@ side = "BOTH"
 [[dependencies.apexcore]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.4.0-alpha,27.1)"
+versionRange = "[26.4-alpha,27.1)"
 ordering = "NONE"
 side = "BOTH"
 
 [[accessTransformers]]
 file = "META-INF/accesstransformer.cfg"
-[[mixins]]
-config = "META-INF/apexcore.mixins.json"
+#[[mixins]]
+#config = "META-INF/apexcore.mixins.json"
