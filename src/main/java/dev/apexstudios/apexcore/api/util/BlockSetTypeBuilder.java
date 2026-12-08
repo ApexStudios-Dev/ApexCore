@@ -1,10 +1,11 @@
 package dev.apexstudios.apexcore.api.util;
 
-import com.google.common.base.Suppliers;
 import java.util.function.Supplier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 
 public final class BlockSetTypeBuilder {
@@ -13,7 +14,7 @@ public final class BlockSetTypeBuilder {
     private boolean canOpenByWindCharge = true;
     private boolean canButtonBeActivatedByArrows = true;
     private BlockSetType.PressurePlateSensitivity pressurePlateSensitivity = BlockSetType.PressurePlateSensitivity.EVERYTHING;
-    private Supplier<SoundType> soundType = () -> SoundType.WOOD;
+    private ResourceKey<BlockSoundSet> blockSoundSet = BlockSoundSets.WOOD;
     private Supplier<SoundEvent> doorClose = () -> SoundEvents.WOODEN_DOOR_CLOSE;
     private Supplier<SoundEvent> doorOpen = () -> SoundEvents.WOODEN_DOOR_OPEN;
     private Supplier<SoundEvent> trapDoorClose = () -> SoundEvents.WOODEN_TRAPDOOR_CLOSE;
@@ -41,8 +42,8 @@ public final class BlockSetTypeBuilder {
         return this;
     }
 
-    public BlockSetTypeBuilder soundType(Supplier<SoundType> soundType) {
-        this.soundType = soundType;
+    public BlockSetTypeBuilder blockSoundSet(ResourceKey<BlockSoundSet> blockSoundSet) {
+        this.blockSoundSet = blockSoundSet;
         return this;
     }
 
@@ -95,7 +96,7 @@ public final class BlockSetTypeBuilder {
         return canOpenByHand(blockSetType.canOpenByHand())
                 .canOpenByWindCharge(blockSetType.canOpenByWindCharge())
                 .canButtonBeActivatedByArrows(blockSetType.canButtonBeActivatedByArrows())
-                .soundType(blockSetType::soundType)
+                .blockSoundSet(blockSetType.blockSoundSet())
                 .doorClose(blockSetType::doorClose)
                 .doorOpen(blockSetType::doorOpen)
                 .pressurePlateSensitivity(blockSetType.pressurePlateSensitivity())
@@ -107,14 +108,13 @@ public final class BlockSetTypeBuilder {
                 .buttonClickOn(blockSetType::buttonClickOn);
     }
 
-    public Supplier<BlockSetType> build(String name) {
-        return Suppliers.memoize(() -> BlockSetType.register(new BlockSetType(
-                name,
+    public BlockSetType build() {
+        return new BlockSetType(
                 canOpenByHand,
                 canOpenByWindCharge,
                 canButtonBeActivatedByArrows,
                 pressurePlateSensitivity,
-                soundType.get(),
+                blockSoundSet,
                 doorClose.get(),
                 doorOpen.get(),
                 trapDoorClose.get(),
@@ -123,7 +123,7 @@ public final class BlockSetTypeBuilder {
                 pressurePlateClickOn.get(),
                 buttonClickOff.get(),
                 buttonClickOn.get()
-        )));
+        );
     }
 
     public static BlockSetTypeBuilder builder() {

@@ -15,13 +15,13 @@ displayURL = "https://modrinth.com/mod/apexcore"
 [[dependencies.apexcore]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,26.4)"
+versionRange = "[26.4,27.1)"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies.apexcore]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.64-beta,26.4)"
+versionRange = "[26.4.0-alpha,27.1)"
 ordering = "NONE"
 side = "BOTH"
 

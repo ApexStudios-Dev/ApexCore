@@ -4,6 +4,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.IndexModifier;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -39,7 +40,7 @@ public class SimpleMenu extends AbstractContainerMenu {
     protected void addItemHandlerSlots(ResourceHandler<ItemResource> itemHandler, IndexModifier<ItemResource> indexModifier) {
         for(var i = 0; i < rowCount; i++) {
             for(var j = 0; j < SLOTS_PER_ROW; j++) {
-                addSlot(new ResourceHandlerSlot(itemHandler, indexModifier, j + i * SLOTS_PER_ROW, 8 + j * SLOT_SIZE, 18 + i * SLOT_SIZE));
+                addSlot(new ResourceHandlerSlot(itemHandler, indexModifier, j + i * SLOTS_PER_ROW, 8 + j * SLOT_SIZE, 18 + i * SLOT_SIZE, Slot.Section.CONTAINER));
             }
         }
     }

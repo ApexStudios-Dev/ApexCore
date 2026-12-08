@@ -25,7 +25,7 @@ public final class DyeColorItemTintSource implements ItemTintSource {
         }
 
         var color = dyedColor.getColor();
-        return color == null ? CommonColors.WHITE : color.getTextureDiffuseColor();
+        return color == null ? CommonColors.WHITE : CommonColors.TEXTURE_TINT_COLORS.pick(color);
     }
 
     @Override
