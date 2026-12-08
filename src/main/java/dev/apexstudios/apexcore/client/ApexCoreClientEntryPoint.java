@@ -13,17 +13,17 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod(value = ApexCore.ID, dist = Dist.CLIENT)
 public final class ApexCoreClientEntryPoint {
     public ApexCoreClientEntryPoint(IEventBus modBus) {
-        var entityRenderers = DeferredRegister.create(ClientRegistries.ENTITY_RENDERER, ApexCore.ID);
-        entityRenderers.register(SeatSetup.ENTITY.getId().getPath(), () -> NoopRenderer::new);
+        var entityRenderers = new DeferredClientRegister.EntityRenderers(ApexCore.ID);
+        entityRenderers.registerRenderer(SeatSetup.ENTITY, NoopRenderer::new);
         entityRenderers.register(modBus);
 
-        var itemTintSources = DeferredRegister.create(ClientRegistries.ITEM_TINT_SOURCE_TYPE, ApexCore.ID);
+        var itemTintSources = new DeferredClientRegister<>(ClientRegistries.ITEM_TINT_SOURCE_TYPE, ApexCore.ID);
         itemTintSources.register("dye_color", () -> DyeColorItemTintSource.MAP_CODEC);
         itemTintSources.register(modBus);
 
