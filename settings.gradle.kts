@@ -21,7 +21,7 @@ dependencyResolutionManagement {
     versionCatalogs.create("libs") {
         version("neoforge", "26.4.0.0-beta")
 
-        library("registree", "dev.apexstudios", "registree").version("26.4.1-beta-pr-48")
+        library("registree", "dev.apexstudios", "registree").version("26.4.2-beta-pr-48")
     }
 }
 
