@@ -13,19 +13,23 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = ApexCore.ID, dist = Dist.CLIENT)
 public final class ApexCoreClientEntryPoint {
+    static {
+        ApexCore.REGISTREE.register(
+                ClientRegistries.ITEM_TINT_SOURCE_TYPE,
+                "dye_color",
+                () -> DyeColorItemTintSource.MAP_CODEC
+        );
+    }
+
     public ApexCoreClientEntryPoint(IEventBus modBus) {
-        var entityRenderers = new DeferredClientRegister.EntityRenderers(ApexCore.ID);
+        var entityRenderers = DependentDeferredRegister.createEntityRenderers(ApexCore.ID);
         entityRenderers.registerRenderer(SeatSetup.ENTITY, NoopRenderer::new);
         entityRenderers.register(modBus);
-
-        var itemTintSources = new DeferredClientRegister<>(ClientRegistries.ITEM_TINT_SOURCE_TYPE, ApexCore.ID);
-        itemTintSources.register("dye_color", () -> DyeColorItemTintSource.MAP_CODEC);
-        itemTintSources.register(modBus);
 
         NeoForge.EVENT_BUS.addListener(ExtractLevelRenderStateEvent.class, event -> {
             var renderState = event.getRenderState();
