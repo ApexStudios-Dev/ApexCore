@@ -19,7 +19,7 @@ neoForge {
 }
 
 repositories {
-    /*maven("https://prmaven.neoforged.net/NeoForge/pr3775") {
+    /*maven("https://prmaven.neoforged.net/NeoForge/pr3799") {
         content {
             includeModule("net.neoforged", "neoforge")
             includeModule("net.neoforged", "testframework")
