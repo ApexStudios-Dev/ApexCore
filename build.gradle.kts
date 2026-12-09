@@ -19,12 +19,12 @@ neoForge {
 }
 
 repositories {
-    maven("https://prmaven.neoforged.net/NeoForge/pr3833") {
+    /*maven("https://prmaven.neoforged.net/NeoForge/pr3799") {
         content {
             includeModule("net.neoforged", "neoforge")
             includeModule("net.neoforged", "testframework")
         }
-    }
+    }*/
 
     maven("https://maven.apexmodder.com/prs/Registree/pr41") {
         content {
