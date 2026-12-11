@@ -15,7 +15,7 @@ final class ACEntityTypeTagsProvider extends EntityTypeTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        tag(Tags.EntityTypes.CAPTURING_NOT_SUPPORTED).add(SeatSetup.ENTITY.getKey());
-        tag(Tags.EntityTypes.TELEPORTING_NOT_SUPPORTED).add(SeatSetup.ENTITY.getKey());
+        tag(Tags.EntityTypes.CAPTURING_NOT_SUPPORTED).add(SeatSetup.ENTITY.key());
+        tag(Tags.EntityTypes.TELEPORTING_NOT_SUPPORTED).add(SeatSetup.ENTITY.key());
     }
 }
