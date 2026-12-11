@@ -15,9 +15,9 @@ public final class ApexCoreDataEntryPoint {
 
     public ApexCoreDataEntryPoint(IEventBus modBus) {
         modBus.addListener(GatherDataEvent.Client.class, event -> {
-            event.createProvider(output -> DataGenUtil.metadata(output, PACK_DESC, PackType.SERVER_DATA));
-            event.createProvider(LangProvider::new);
-            event.createProvider(EntityTypeTagProvider::new);
+            event.addProvider(output -> DataGenUtil.metadata(output, PACK_DESC, PackType.SERVER_DATA));
+            event.addProvider(LangProvider::new);
+            event.addProvider(EntityTypeTagProvider::new);
         });
     }
 }

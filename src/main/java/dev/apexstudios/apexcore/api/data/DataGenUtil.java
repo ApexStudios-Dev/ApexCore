@@ -5,7 +5,6 @@ import java.util.stream.Stream;
 import net.minecraft.DetectedVersion;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.metadata.PackMetadataGenerator;
-import net.minecraft.data.tags.BlockItemTagsProvider;
 import net.minecraft.data.tags.TagAppender;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.network.chat.Component;
@@ -54,6 +53,36 @@ public interface DataGenUtil {
     ) {
         factory.apply(tagId -> new BlockItemTagsProvider.CombinedAppender() {
             private final TagAppender<TRegistry> appender = TagAppender.forBuilder(provider.getOrCreateRawBuilder(tagMapper.apply(tagId)));
+
+            @Override
+            public BlockItemTagsProvider.CombinedAppender addAllOptional(Stream<BlockItemId> ids) {
+                ids.map(valueMapper).forEach(appender::addOptional);
+                return this;
+            }
+
+            @Override
+            public BlockItemTagsProvider.CombinedAppender addOptionalTag(BlockItemTagId id) {
+                appender.addOptionalTag(tagMapper.apply(id));
+                return this;
+            }
+
+            @Override
+            public BlockItemTagsProvider.CombinedAppender replace(boolean value) {
+                appender.replace(value);
+                return this;
+            }
+
+            @Override
+            public BlockItemTagsProvider.CombinedAppender removeAll(Stream<BlockItemId> ids) {
+                ids.map(valueMapper).forEach(appender::remove);
+                return this;
+            }
+
+            @Override
+            public BlockItemTagsProvider.CombinedAppender removeTag(BlockItemTagId id) {
+                appender.remove(tagMapper.apply(id));
+                return this;
+            }
 
             @Override
             public BlockItemTagsProvider.CombinedAppender addAll(Stream<BlockItemId> ids) {
