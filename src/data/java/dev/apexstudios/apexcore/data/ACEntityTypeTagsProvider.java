@@ -1,6 +1,5 @@
 package dev.apexstudios.apexcore.data;
 
-import dev.apexstudios.apexcore.common.ApexCore;
 import dev.apexstudios.apexcore.common.seat.SeatSetup;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -12,7 +11,7 @@ import net.neoforged.neoforge.common.Tags;
 
 final class ACEntityTypeTagsProvider extends TagsProvider<EntityType<?>> {
     ACEntityTypeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.ENTITY_TYPE, lookupProvider, ApexCore.ID);
+        super(output, Registries.ENTITY_TYPE, lookupProvider);
     }
 
     @Override

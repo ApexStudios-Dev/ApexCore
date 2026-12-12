@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.Nullable;
 
 public abstract class BlockTagsProvider extends TagsProvider<Block> {
-    protected BlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId) {
-        super(output, Registries.BLOCK, lookupProvider, modId);
+    protected BlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(output, Registries.BLOCK, lookupProvider);
     }
 
     @Override

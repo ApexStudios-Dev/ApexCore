@@ -12,8 +12,8 @@ import net.minecraft.world.item.Item;
 import org.jspecify.annotations.Nullable;
 
 public abstract class ItemTagsProvider extends TagsProvider<Item> {
-    protected ItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId) {
-        super(output, Registries.ITEM, lookupProvider, modId);
+    protected ItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(output, Registries.ITEM, lookupProvider);
     }
 
     @Override
