@@ -13,9 +13,9 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 public final class ApexCoreDataEntryPoint {
     public ApexCoreDataEntryPoint(IEventBus modBus) {
         modBus.addListener(GatherDataEvent.Client.class, event -> {
-            event.createProvider(ACLanguageProvider::new);
-            event.createProvider(ACEntityTypeTagsProvider::new);
-            event.createProvider(output -> ApexUtil.createMetadataProvider(output, Component.literal("ApexCore resources"), PackType.SERVER_DATA));
+            event.addProvider(ACLanguageProvider::new);
+            event.addProvider(ACEntityTypeTagsProvider::new);
+            event.addProvider(output -> ApexUtil.createMetadataProvider(output, Component.literal("ApexCore resources"), PackType.SERVER_DATA));
         });
     }
 }

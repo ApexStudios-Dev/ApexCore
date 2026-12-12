@@ -111,7 +111,7 @@ public interface Dyeable {
     static int tintSource(BlockState blockState) {
         if(blockState.getBlock() instanceof Dyeable dyeable) {
             var color = dyeable.getDyedColor(blockState).color;
-            return color == null ? CommonColors.WHITE : color.getTextureDiffuseColor();
+            return color == null ? CommonColors.WHITE : CommonColors.TEXTURE_TINT_COLORS.pick(color);
         }
 
         return CommonColors.WHITE;

@@ -2,16 +2,18 @@ package dev.apexstudios.apexcore.api.data;
 
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagAppender;
+import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.tags.TagBuilder;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.Nullable;
 
-public abstract class BlockTagsProvider extends net.neoforged.neoforge.common.data.BlockTagsProvider {
-    protected BlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId) {
-        super(output, lookupProvider, modId);
+public abstract class BlockTagsProvider extends TagsProvider<Block> {
+    protected BlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(output, Registries.BLOCK, lookupProvider);
     }
 
     @Override
