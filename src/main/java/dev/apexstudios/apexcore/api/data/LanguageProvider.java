@@ -12,7 +12,7 @@ public abstract class LanguageProvider extends net.neoforged.neoforge.common.dat
     }
 
     public LanguageProvider(PackOutput output) {
-        super(output, EN_US);
+        this(output, EN_US);
     }
 
     // TODO: Merge upstream into NeoForge
