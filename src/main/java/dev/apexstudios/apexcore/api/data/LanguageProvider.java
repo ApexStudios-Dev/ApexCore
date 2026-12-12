@@ -7,12 +7,12 @@ public abstract class LanguageProvider extends net.neoforged.neoforge.common.dat
     public static final String EN_US = "en_us";
     public static final String EN_GB = "en_gb";
 
-    public LanguageProvider(PackOutput output, String modid, String locale) {
-        super(output, modid, locale);
+    public LanguageProvider(PackOutput output, String locale) {
+        super(output, locale);
     }
 
-    public LanguageProvider(PackOutput output, String modid) {
-        super(output, modid, EN_US);
+    public LanguageProvider(PackOutput output) {
+        super(output, EN_US);
     }
 
     // TODO: Merge upstream into NeoForge

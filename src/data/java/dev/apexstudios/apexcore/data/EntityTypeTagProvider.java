@@ -11,7 +11,7 @@ import net.neoforged.neoforge.common.Tags;
 
 final class EntityTypeTagProvider extends TagsProvider<EntityType<?>> {
     EntityTypeTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.ENTITY_TYPE, lookupProvider, ApexCore.ID);
+        super(output, Registries.ENTITY_TYPE, lookupProvider);
     }
 
     @Override

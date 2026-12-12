@@ -14,7 +14,7 @@ public abstract class ModelProvider extends net.minecraft.client.data.models.Mod
     private final Registree registree;
 
     public ModelProvider(PackOutput output, Registree registree) {
-        super(output, registree.namespace());
+        super(output);
 
         this.registree = registree;
     }
